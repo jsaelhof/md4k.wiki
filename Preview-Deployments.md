@@ -1,0 +1,3 @@
+PR's that haven't been merged are deployed to 'preview' deployments. Due to how the backend (api project) deploys, sometimes the preview deployments for the web need to be pointed to a preview deployment of the backend (when both are modified). There may also be other cases where I want to point the web project preview to the production backend.
+
+To fix this, go to the web project > settings > environment variables and choose the preview environment. Find the VITE_GRAPHQL_URL env var and update it. Be sure to use `https://` and end it with `/graphql`. Make the domain whatever the current preview deployment is for the api project. The last crucial step is to redeploy the preview deployment (from the deployments page) to refresh the env vars.
